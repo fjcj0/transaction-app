@@ -5,16 +5,16 @@ import { useTabContext } from '@/context/TabsContext';
 import axios from 'axios';
 import React, { useState } from 'react';
 import {
+    ActivityIndicator,
+    Alert,
+    FlatList,
     Image,
+    Modal,
     StyleSheet,
     Text,
-    TouchableOpacity,
-    View,
-    Modal,
-    FlatList,
     TextInput,
-    Alert,
-    ActivityIndicator
+    TouchableOpacity,
+    View
 } from 'react-native';
 interface PurchaseCardProps {
     image: string;
@@ -199,10 +199,7 @@ const PurchaseCard = ({ image, title, icon, salary, available, productId, purcha
                 <View style={styles.modalOverlay}>
                     <View style={styles.modalContent}>
                         <Text style={styles.modalTitle}>Transfer {title}</Text>
-
-                        {/* Disabled overlay when transferring */}
                         {isTransferring && <View style={styles.disabledOverlay} />}
-
                         <View style={styles.inputContainer}>
                             <Text style={styles.inputLabel}>Quantity to Transfer</Text>
                             <TextInput
@@ -465,9 +462,9 @@ const styles = StyleSheet.create({
         backgroundColor: TABS_COLORS.PRIMARY_BACKGROUND,
         borderRadius: 15,
         padding: 20,
-        width: '90%',
+        width: '100%',
         maxWidth: 400,
-        maxHeight: '85%',
+        maxHeight: '100%',
         borderWidth: 2,
         borderColor: 'rgba(255, 255, 255, 0.2)',
         shadowColor: '#000',

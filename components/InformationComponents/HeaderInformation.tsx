@@ -4,10 +4,10 @@ import { useAuthContext } from '@/context/AuthContext';
 import { useAuth } from '@clerk/clerk-expo';
 import { Ionicons } from '@expo/vector-icons';
 import axios from 'axios';
-import React, { useState } from 'react';
-import { Image, StyleSheet, Text, TouchableOpacity, View, Alert, ActivityIndicator } from 'react-native';
 import * as ImagePicker from 'expo-image-picker';
 import { useRouter } from 'expo-router';
+import React, { useState } from 'react';
+import { ActivityIndicator, Alert, Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 const HeaderInformation = ({ name, profilePicture }: { name: string, profilePicture: string }) => {
     const { signOut } = useAuth();
     const router = useRouter();
@@ -126,7 +126,8 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         paddingHorizontal: 20,
         justifyContent: 'space-between',
-        alignItems: 'center'
+        alignItems: 'center',
+        columnGap: 3,
     },
     leftHeaderInformation: {
         flexDirection: 'row',
@@ -175,7 +176,7 @@ const styles = StyleSheet.create({
         fontFamily: FONT_NAMES.NUNITO
     },
     buttonStyle: {
-        width: 150,
+        width: 120,
         height: 40,
         borderRadius: 10,
         borderColor: TABS_COLORS.PRIMARY_BACKGROUND,
@@ -187,6 +188,6 @@ const styles = StyleSheet.create({
     textButtonStyle: {
         color: 'white',
         fontWeight: 'bold',
-        fontSize: 13,
+        fontSize: 10,
     },
 });

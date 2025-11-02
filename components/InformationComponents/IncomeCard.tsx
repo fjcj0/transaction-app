@@ -20,7 +20,7 @@ const IncomeCard = ({ title, icon, value }: {
 export default IncomeCard;
 const styles = StyleSheet.create({
     cardIncomeStyle: {
-        width: 150,
+        width: 165,
         height: 120,
         backgroundColor: TABS_COLORS.PRIMARY_BACKGROUND,
         flexDirection: 'column',
